@@ -1,0 +1,100 @@
+/* Intro */
+#hero {
+  .container {
+    margin-left: 0;
+    padding: 0;
+
+    /* Title screen */
+    .container {
+      height: 100vh;
+      background: black url("../images/intro-background.jpg") no-repeat center
+        center/cover;
+      justify-content: center;
+      align-items: center;
+
+      .title {
+        font-size: 3.25rem;
+        margin-bottom: 0.5rem;
+        max-width: 800px;
+        text-align: center;
+        transition: all 0.3s ease;
+        text-shadow: 2px 3px 5px black;
+
+        &:hover {
+          color: transparent;
+          text-shadow: none;
+          cursor: none;
+        }
+      }
+    }
+  }
+}
+
+/* Intro section */
+#intro {
+  .container {
+    padding: 4rem 2rem;
+  }
+}
+
+#stages-intro {
+  background-color: var(--dark-color);
+  .stages-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 2rem;
+
+    .stages-card {
+      background-color: var(--dark-sea-gray);
+      max-width: 450px;
+      text-align: center;
+
+      h3 {
+        margin-bottom: 1rem;
+        font-size: 1.125rem;
+      }
+    }
+  }
+}
+
+/* Numbers and Facts */
+#numbers-facts {
+  .container {
+    .text-content:not(:first-child) {
+      .title {
+        font-size: 1.75rem;
+        text-indent: -1rem;
+      }
+
+      .underline {
+        align-self: flex-start;
+        margin-top: 0;
+        border-width: 3px;
+        width: 110px;
+      }
+
+      .content {
+        margin-bottom: 2rem;
+      }
+    }
+  }
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  #stages-intro {
+    .stages-cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
+
+/* Media Queries */
+@media (max-width: 576px) {
+  #stages-intro {
+    .stages-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+}

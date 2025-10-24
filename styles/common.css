@@ -1,0 +1,237 @@
+/* Colors */
+
+:root {
+  /* Background */
+  --dark-color: #3b4141;
+  --extra-dark-sea-gray: #464e4e;
+  --dark-sea-gray: #5a6666;
+
+  /* Accents */
+  --dark-brown: #5b594a;
+  --golden-brown: #958b60;
+  --foliage-green: #6b665a;
+
+  /* Text */
+  --light-sea-gray: #7f8c8c;
+  --light-brown: #9d9b80;
+  --very-light-brown: #afae99;
+  --drab-olive-green: #557734;
+
+  --background-color: var(--extra-dark-sea-gray);
+  --primary-color: var(--foliage-green);
+}
+
+/* Defaults */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--very-light-brown);
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.title {
+  font-size: 2rem;
+}
+
+.underline {
+  width: 150px;
+  margin-top: 0.25rem;
+  border: 0.25rem solid var(--primary-color);
+}
+
+/* Utility Classes */
+
+.container {
+  padding: 6rem 2rem 5rem;
+  margin-left: 3rem;
+  display: flex;
+  flex-direction: column;
+
+  .text-content {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4rem;
+
+    h2 {
+      text-align: center;
+    }
+
+    .underline {
+      margin-bottom: 4rem;
+      align-self: center;
+    }
+
+    .content {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+  padding: 1.5rem 1rem;
+  border-radius: 1rem;
+}
+
+.statistics-cards-container {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.statistics-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  h3,
+  h4 {
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+  }
+}
+
+/*  */
+
+/* Side navigation */
+.side-nav {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background-color: transparent;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    margin-left: 0.5rem;
+    width: 4rem;
+    height: 100vh;
+    justify-content: center;
+
+    .links-list {
+      display: grid;
+      grid-template-columns: 1rem;
+      grid-auto-rows: 1fr;
+
+      max-height: 600px;
+      height: 100%;
+
+      .link {
+        --border-color: var(--drab-olive-green);
+        --active-color: var(--foliage-green);
+
+        position: relative;
+        display: flex;
+
+        &.active {
+          --border-color: var(--active-color);
+        }
+
+        &::before {
+          position: relative;
+          display: block;
+          content: "";
+          left: 50%;
+          top: 50%;
+          height: calc(150px);
+          transform: translate(-50%, -50%);
+          border: 1px solid var(--border-color);
+        }
+
+        /* Link */
+        a {
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 0;
+          height: 0;
+          border: 0.5rem solid var(--border-color);
+          border-radius: 50%;
+          cursor: pointer;
+
+          /* Show tooltip on hover */
+          &:hover {
+            & + h4 {
+              display: block;
+            }
+          }
+        }
+
+        /* Link Text */
+        h4 {
+          position: relative;
+          display: none;
+
+          background-color: var(--dark-color);
+          padding: 0.5rem 1rem;
+          border-radius: 0.5rem;
+          left: 2.2rem;
+          height: 2rem;
+          min-width: 250px;
+          width: max-content;
+          text-align: center;
+          top: 50%;
+          transform: translateY(-50%);
+          box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.7);
+          /* z-index: 1000; */
+
+          /* Small arrow pointing to the left */
+          &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translate(-100%, -50%);
+
+            width: 0;
+            height: 0;
+            border-top: 0.6rem solid transparent;
+            border-bottom: 0.6rem solid transparent;
+            border-right: 1rem solid var(--dark-color);
+            filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.7));
+            clip-path: xywh(-50% -50% 150% 200%);
+          }
+        }
+      }
+    }
+  }
+}
