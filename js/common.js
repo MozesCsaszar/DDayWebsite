@@ -3,9 +3,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   window.addEventListener("scroll", function () {
     if (window.scrollY >= (window.innerHeight * 4) / 5) {
-      sideNav.style.opacity = "1";
+      sideNav.style.display = "block";
     } else {
-      sideNav.style.opacity = "0";
+      sideNav.style.display = "none";
     }
   });
 });

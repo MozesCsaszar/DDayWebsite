@@ -1,1 +1,2 @@
 intro-background.jpg: https://theddaystory.com/wp-content/uploads/2017/12/PhoNor-USNA-p012623-Omaha-9-10-Jun-unloading.jpg
+allies-flag.svg: https://en.wikipedia.org/wiki/United_Nations_Honour_Flag#/media/File:Four_Freedoms_Flag_or_United_Nations_Honour_Flag_ca_1943-1948.svg
