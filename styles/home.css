@@ -13,12 +13,12 @@
       align-items: center;
 
       .title {
-        font-size: 3.25rem;
+        font-size: 4rem;
         margin-bottom: 0.5rem;
         max-width: 800px;
         text-align: center;
         transition: all 0.3s ease;
-        text-shadow: 2px 3px 5px black;
+        text-shadow: 2px 3px 7px black;
 
         &:hover {
           color: transparent;
@@ -40,19 +40,41 @@
 #stages-intro {
   background-color: var(--dark-color);
   .stages-cards {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 1fr;
+    grid-auto-rows: 200px;
     gap: 2rem;
 
     .stages-card {
-      background-color: var(--dark-sea-gray);
       max-width: 450px;
       text-align: center;
+      cursor: pointer;
 
-      h3 {
-        margin-bottom: 1rem;
-        font-size: 1.125rem;
+      .face-front {
+        background-color: var(--dark-sea-gray);
+        position: absolute;
+        backface-visibility: hidden;
+
+        i {
+          position: absolute;
+          font-size: 1.25rem;
+          right: 0.75rem;
+          bottom: 0.75rem;
+        }
+      }
+
+      .face-back {
+        position: absolute;
+        padding: 0;
+        margin: 0;
+        backface-visibility: hidden;
+
+        img {
+          border-radius: 1rem;
+          max-height: 100%;
+          transform: rotateY(180deg);
+        }
       }
     }
   }

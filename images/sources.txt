@@ -1,2 +1,9 @@
 intro-background.jpg: https://theddaystory.com/wp-content/uploads/2017/12/PhoNor-USNA-p012623-Omaha-9-10-Jun-unloading.jpg
 allies-flag.svg: https://en.wikipedia.org/wiki/United_Nations_Honour_Flag#/media/File:Four_Freedoms_Flag_or_United_Nations_Honour_Flag_ca_1943-1948.svg
+operation-stages-backs: https://eu.usatoday.com/picture-gallery/news/world/2019/06/05/most-memorable-images-d-day/1357685001/
+    1: https://edition.cnn.com/2024/06/05/europe/gallery/d-day-normandy-invasion
+    2: https://edition.cnn.com/2024/06/05/europe/gallery/d-day-normandy-invasion
+    3: https://www.dday.center/wp-content/uploads/2025/04/0430-forces-attack-saint-marcouf-island.jpg
+    4: https://en.wikipedia.org/wiki/Normandy_landings#/media/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg
+    5: https://www.gannett-cdn.com/presto/2019/06/05/USAT/a91cb1fd-44e5-43dc-a727-9a6aa9974d7b-18844.jpg
+    6: https://www.gannett-cdn.com/presto/2019/06/05/USAT/e69fa393-a7f3-423a-a606-471f32e32afd-18850.jpg
