@@ -139,7 +139,7 @@ a {
   /* Link Text */
   .expanding-label {
     position: relative;
-    /* display: none; */
+    display: none;
 
     background-color: var(--dark-color);
     padding: 0.5rem 1rem;
