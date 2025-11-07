@@ -15,6 +15,15 @@ module.exports = (env, argv) => {
       assetModuleFilename: "assets/[hash][ext][query]",
       clean: true,
     },
+    stats: {
+      all: false, // disable all logs
+      errors: true, // only show errors
+      warnings: false, // hide warnings
+    },
+    performance:
+      process.env.NODE_ENV === "production"
+        ? { hints: "warning" } // or 'error'
+        : { hints: false },
     devtool: isProd ? "source-map" : "eval-cheap-module-source-map",
     resolve: {
       extensions: [".ts", ".tsx", ".js"],

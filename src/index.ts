@@ -1,5 +1,6 @@
 import "./styles/common.css";
 import "./styles/home.css";
+import { animateToCenter, rotate } from "./components/transformations";
 
 // Small utility
 function debounce(fn: (...args: any[]) => any, wait: number) {
@@ -9,6 +10,25 @@ function debounce(fn: (...args: any[]) => any, wait: number) {
     t = setTimeout(() => fn(...args), wait);
   };
 }
+
+document
+  .querySelectorAll<HTMLElement>(".stages-card.rotating-card")
+  .forEach((e) => {
+    let rotateAnim: Animation, centerAnim: Animation;
+    e.addEventListener("mouseenter", () => {
+      rotateAnim = rotate(e.querySelector(".rotating-card__inner")!, 600);
+
+      rotateAnim.onfinish = () =>
+        (centerAnim = animateToCenter(
+          e.querySelector(".rotating-card__inner")!,
+          600
+        ));
+    });
+    e.addEventListener("mouseleave", () => {
+      rotateAnim?.cancel();
+      centerAnim?.cancel();
+    });
+  });
 
 // Side Navigation Scroll Behavior
 const sideNav = document.querySelector(".side-nav") as HTMLElement;
