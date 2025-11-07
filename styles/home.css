@@ -51,7 +51,32 @@
       text-align: center;
       cursor: pointer;
 
-      .face-front {
+      &:hover,
+      &:focus-within {
+        cursor: none;
+
+        &:nth-of-type(3n + 1),
+        &:nth-of-type(1) {
+          .rotating-card__inner {
+            animation: rotationAnimationLeft 1200ms ease forwards;
+          }
+        }
+
+        &:nth-of-type(3n + 2),
+        &:nth-of-type(2) {
+          .rotating-card__inner {
+            animation: rotationAnimationCenter 1200ms ease forwards;
+          }
+        }
+
+        &:nth-of-type(3n) {
+          .rotating-card__inner {
+            animation: rotationAnimationRight 1200ms ease forwards;
+          }
+        }
+      }
+
+      .rotating-card__face--front {
         background-color: var(--dark-sea-gray);
         position: absolute;
         backface-visibility: hidden;
@@ -64,7 +89,7 @@
         }
       }
 
-      .face-back {
+      .rotating-card__face--back {
         position: absolute;
         padding: 0;
         margin: 0;
@@ -77,6 +102,56 @@
         }
       }
     }
+  }
+}
+
+/* Rotation Animations */
+@keyframes rotationAnimationLeft {
+  0% {
+    transform: rotateY(0deg);
+    z-index: 100;
+  }
+
+  100% {
+    transform: rotateY(180deg) translate(calc(50% - 31.5vw), -50%);
+    top: 50%;
+    left: 50%;
+    width: 90vw;
+    height: 90vh;
+    z-index: 100;
+    cursor: none;
+  }
+}
+@keyframes rotationAnimationCenter {
+  0% {
+    transform: rotateY(0deg);
+    z-index: 100;
+  }
+
+  100% {
+    transform: rotateY(180deg) translate(50%, -50%);
+    top: 50%;
+    left: 50%;
+    width: 90vw;
+    height: 90vh;
+    z-index: 100;
+    cursor: none;
+  }
+}
+@keyframes rotationAnimationRight {
+  0% {
+    transform: rotateY(0deg);
+    z-index: 100;
+  }
+
+  100% {
+    transform: rotateY(180deg) translate(calc(50% + 31.5vw), -50%);
+    top: 50%;
+    left: 50%;
+    width: 90vw;
+    height: 90vh;
+    z-index: 100;
+    cursor: none;
   }
 }
 
