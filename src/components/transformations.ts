@@ -20,6 +20,8 @@ export function animateToCenter(
   const [scrollX, scrollY] = [window.scrollX, window.scrollY];
   const [windowWidth, windowHeight] = [window.innerWidth, window.innerHeight];
   const [width, height] = [element.offsetWidth, element.offsetHeight];
+  // max widht and height in vw and vh units
+  const [maxWidth, maxHeight] = [100, 100];
 
   return element.animate(
     [
@@ -30,7 +32,7 @@ export function animateToCenter(
         position: "absolute",
         top: `${scrollY + element.getBoundingClientRect().top}px`,
         left: `${scrollX + element.getBoundingClientRect().left}px`,
-        zIndex: "100",
+        zIndex: "1100",
       },
       {
         width: `${width}px`,
@@ -41,11 +43,15 @@ export function animateToCenter(
       //   enlarge
       {
         position: "absolute",
-        width: `90vw`,
-        height: `90vh`,
-        top: `calc(${windowY + scrollY + windowHeight / 2}px - 45vh)`,
-        left: `calc(${windowX + scrollX + windowWidth / 2}px - 45vw)`,
-        zIndex: "100",
+        width: `${maxWidth}vw`,
+        height: `${maxHeight}vh`,
+        top: `calc(${windowY + scrollY + windowHeight / 2 + 7}px - ${
+          maxHeight / 2
+        }vh)`,
+        left: `calc(${windowX + scrollX + windowWidth / 2 + 6}px - ${
+          maxWidth / 2
+        }vw)`,
+        zIndex: "1100",
       },
     ],
     { duration, iterations: 1, fill: "forwards" }

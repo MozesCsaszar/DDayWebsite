@@ -101,27 +101,29 @@ a {
   border-radius: 1rem;
 }
 
-.statistics-cards-container {
+.grid-cards-container {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(3, 1fr);
-}
 
-.statistics-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  .grid-card {
+    max-width: 450px;
 
-  h3,
-  h4 {
-    margin-bottom: 1rem;
-    font-size: 1.75rem;
-  }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 
-  p {
-    font-size: 0.875rem;
+    h3,
+    h4 {
+      margin-bottom: 1rem;
+      font-size: 1.75rem;
+    }
+
+    p {
+      font-size: 0.875rem;
+    }
   }
 }
 
@@ -277,6 +279,29 @@ a {
           cursor: pointer;
         }
       }
+    }
+  }
+}
+
+@media (width <= 1000px) {
+  .grid-cards-container {
+    grid-template-columns: repeat(2, 1fr);
+
+    .grid-card:nth-of-type(odd):last-child {
+      grid-column: span 2;
+      min-width: 41vw;
+      margin: 0 auto;
+    }
+  }
+}
+
+@media (width <= 600px) {
+  .grid-cards-container {
+    grid-template-columns: 1fr;
+    .grid-card:nth-of-type(odd):last-child {
+      grid-column: span 1;
+      min-width: 0;
+      margin: 0;
     }
   }
 }
