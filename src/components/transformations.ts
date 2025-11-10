@@ -2,10 +2,10 @@ export function rotate(element: HTMLElement, duration: number) {
   return element.animate(
     [
       {
-        transform: " rotateY(0)",
+        transform: "rotateY(0)",
       },
       {
-        transform: " rotateY(180deg)",
+        transform: "rotateY(180deg)",
       },
     ],
     { duration, iterations: 1, fill: "forwards" }
@@ -45,15 +45,30 @@ export function animateToCenter(
         position: "absolute",
         width: `${maxWidth}vw`,
         height: `${maxHeight}vh`,
-        top: `calc(${windowY + scrollY + windowHeight / 2 + 7}px - ${
+        top: `calc(${windowY + scrollY + windowHeight / 2 - windowY}px - ${
           maxHeight / 2
         }vh)`,
-        left: `calc(${windowX + scrollX + windowWidth / 2 + 6}px - ${
+        left: `calc(${windowX + scrollX + windowWidth / 2 - windowY}px - ${
           maxWidth / 2
         }vw)`,
         zIndex: "1100",
       },
     ],
     { duration, iterations: 1, fill: "forwards" }
+  );
+}
+
+export function rotateBack(
+  element: HTMLElement,
+  duration: number,
+  degrees: number
+) {
+  return element.animate(
+    [
+      {
+        transform: `rotateZ(${degrees}deg)`,
+      },
+    ],
+    { duration, fill: "forwards", easing: "ease-in-out" }
   );
 }

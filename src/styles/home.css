@@ -46,11 +46,6 @@
       text-align: center;
       cursor: pointer;
 
-      &:hover,
-      &:focus-within {
-        cursor: none;
-      }
-
       .rotating-card__face--front {
         background-color: var(--dark-sea-gray);
         position: absolute;
@@ -105,6 +100,73 @@
 
       .content {
         margin-bottom: 2rem;
+      }
+    }
+  }
+}
+
+/* Personal section */
+#personal {
+  background-color: var(--dark-color);
+
+  .container {
+    margin: 0;
+    padding: 0;
+  }
+
+  .personal__text-content {
+    .personal__instructions {
+      h4 {
+        font-size: 1.2rem;
+        line-height: 2rem;
+      }
+      ul {
+        list-style: disc;
+        text-indent: 1rem;
+        margin-left: 2rem;
+        line-height: 1.5rem;
+        font-style: italic;
+      }
+    }
+  }
+
+  #personal__photos {
+    height: 100vh;
+    user-select: none;
+    clip-path: xywh(0 0 100vw 100vh);
+    overflow: hidden;
+
+    .personal__photo-outer {
+      .personal__photo-trigger {
+        position: absolute;
+        background-color: transparent;
+        cursor: pointer;
+      }
+
+      .personal__photo {
+        position: absolute;
+        pointer-events: none;
+        box-shadow: 0 0 3px rgba(0, 0, 0, 1);
+      }
+    }
+
+    .personal__show-hidden-photos {
+      position: relative;
+      bottom: calc(-100vh + 3.5rem);
+      right: calc(-100vw + 3.5rem);
+      font-size: 2rem;
+      z-index: 1000;
+
+      i {
+        z-index: 1000;
+        cursor: pointer;
+      }
+
+      .expanding-label {
+        left: auto;
+        right: 17.2rem;
+        font-size: 1rem;
+        top: -1.25rem;
       }
     }
   }

@@ -36,6 +36,7 @@ body {
   background-color: var(--background-color);
   color: var(--very-light-brown);
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 img {
@@ -154,7 +155,6 @@ a {
     top: 50%;
     transform: translateY(-50%);
     box-shadow: 1px 2px 5px rgba(0, 0, 0, 0.7);
-    /* z-index: 1000; */
 
     /* Small arrow pointing to the left */
     &::before {
@@ -173,8 +173,30 @@ a {
       clip-path: xywh(-50% -50% 150% 200%);
     }
   }
-}
 
+  .expanding-label.left {
+    /* Small arrow pointing to the left */
+    &::before {
+      content: unset;
+    }
+
+    &:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -31px;
+      transform: translate(-100%, -50%);
+
+      width: 0;
+      height: 0;
+      border-top: 0.6rem solid transparent;
+      border-bottom: 0.6rem solid transparent;
+      border-left: 1rem solid var(--dark-color);
+      filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.7));
+      clip-path: xywh(10% -50% 150% 200%);
+    }
+  }
+}
 /* Rotating Card */
 .rotating-card {
   .rotating-card__inner {
