@@ -32,18 +32,8 @@ class PersonalPhoto {
     this._imgElement.classList.add("personal__photo");
     this._imgElement.src = `images/personal-${this._id}.jpg`;
 
-    const widthPx = `${this._layout.width}px`;
     this._imgElement.onload = () => {
-      this._triggerElement.style.width = widthPx;
-      this._imgElement.style.width = widthPx;
-      // Calculate proportional height
-      this._height =
-        (this._layout.width / this._imgElement.naturalWidth) *
-        this._imgElement.naturalHeight;
-
-      const heightPx = `${this._height}px`;
-      this._triggerElement.style.height = heightPx;
-      this._imgElement.style.height = heightPx;
+      this._resize();
     };
 
     // lay the images out along a grid
@@ -92,6 +82,34 @@ class PersonalPhoto {
     this._triggerElement.style.cursor = "pointer";
   }
 
+  private _resize() {
+    const widthPx = `${this._layout.width}px`;
+
+    this._triggerElement.style.width = widthPx;
+    this._imgElement.style.width = widthPx;
+    // Calculate proportional height
+    this._height =
+      (this._layout.width / (this._imgElement.naturalWidth || 1)) *
+      this._imgElement.naturalHeight;
+
+    const heightPx = `${this._height}px`;
+    this._triggerElement.style.height = heightPx;
+    this._imgElement.style.height = heightPx;
+  }
+
+  applyLayout(layout: LayoutStats, top: number) {
+    // set new layout
+    this._layout = layout;
+    this._top = top;
+    // resize image
+    this._resize();
+    // lay the images out along a grid
+    this._imgElement.style.top = `${this._layout.top + this._top}px`;
+    this._imgElement.style.left = `${this._layout.left}px`;
+    this._triggerElement.style.top = `${this._layout.top + this._top}px`;
+    this._triggerElement.style.left = `${this._layout.left}px`;
+  }
+
   show() {
     this._outerElement.hidden = false;
   }
@@ -129,39 +147,90 @@ class PersonalPhoto {
   }
 }
 
-class PhotoLayoutGenerator {
+type LayoutStats = {
+  width: number;
+  top: number;
+  left: number;
+};
+
+class PhotoLayout {
   private static _imgScaleMult = 1.33;
-  static generateLayout(
-    _nrPhotos: number,
-    _rows: number,
-    _cols: number,
-    _marginY: number = 0,
-    _marginX: number = 0
+  private _layout: LayoutStats[] = [];
+  private _imgWidth: number = 0;
+  constructor(
+    private _nrPhotos: number,
+    private _rows: number,
+    private _cols: number,
+    // TODO: Actually use the margin
+    private _marginY: number = 0,
+    private _marginX: number = 0
   ) {
-    // calculate usable width and height of the photos
-    const [width, height] = [
-      window.innerWidth - _marginX * 2,
-      window.innerHeight - _marginY * 2,
+    this._layout = this._createLayout();
+  }
+
+  private _getWidthHeight() {
+    return [
+      window.innerWidth - this._marginX * 2,
+      window.innerHeight - this._marginY * 2,
     ];
+  }
 
-    const imgWidth = (width / _cols) * PhotoLayoutGenerator._imgScaleMult;
+  private _getRowColDist(width: number, height: number) {
+    return [height / this._rows, width / this._cols];
+  }
 
-    const [rowDist, colDist] = [height / _rows, width / _cols];
+  private _createLayout() {
+    // calculate usable width and height of the photos
+    const [width, height] = this._getWidthHeight();
 
-    const layout: { width: number; top: number; left: number }[] = [];
-    for (let i = 0; i < _nrPhotos; i++) {
+    this._imgWidth = (width / this._cols) * PhotoLayout._imgScaleMult;
+
+    const [rowDist, colDist] = this._getRowColDist(width, height);
+
+    const layout: LayoutStats[] = [];
+    for (let i = 0; i < this._nrPhotos; i++) {
       layout.push({
         width: Math.ceil(
-          (1 + Math.random() * (PhotoLayoutGenerator._imgScaleMult - 1)) *
-            imgWidth
+          (1 + Math.random() * (PhotoLayout._imgScaleMult - 1)) * this._imgWidth
         ),
         // TODO: Add randomization here
-        top: (Math.floor(i / _cols) - 0.2) * rowDist,
-        left: ((i % _cols) - 0.2) * colDist,
+        top: (Math.floor(i / this._cols) - 0.2) * rowDist,
+        left: ((i % this._cols) - 0.2) * colDist,
       });
     }
 
     return layout;
+  }
+
+  get(index: number) {
+    return this._layout[index];
+  }
+
+  resizeLayout() {
+    const oldWidth = this._imgWidth;
+    // calculate usable width and height of the photos
+    const [width, height] = this._getWidthHeight();
+
+    const [rowDist, colDist] = this._getRowColDist(width, height);
+
+    this._imgWidth =
+      (rowDist < colDist ? colDist : rowDist) * PhotoLayout._imgScaleMult;
+
+    this._layout = this._layout.map((e, i) => ({
+      width: (e.width / oldWidth) * this._imgWidth,
+      // TODO: Add randomization here
+      top: (Math.floor(i / this._cols) - 0.2) * rowDist,
+      left: ((i % this._cols) - 0.2) * colDist,
+    }));
+
+    return this._layout;
+  }
+
+  changeLayoutGrid(rows: number, cols: number) {
+    this._rows = rows;
+    this._cols = cols;
+
+    this.resizeLayout();
   }
 }
 
@@ -169,13 +238,17 @@ export class PersonalPhotos {
   private _hidden: boolean[];
   private _photos: PersonalPhoto[] = [];
   private _restoreButton: HTMLButtonElement;
+  private _layout: PhotoLayout;
+
   constructor(private _nrPhotos: number) {
     this._hidden = Array.from({ length: this._nrPhotos }, (_) => false);
     this._restoreButton = document.querySelector(
       "#personal__photos .personal__show-hidden-photos"
     )!;
 
-    console.log(this._restoreButton);
+    this._layout = new PhotoLayout(this._nrPhotos, 3, 5);
+
+    window.addEventListener("resize", this._resizeLayout.bind(this));
 
     this._createPhotos();
     this._restoreButton.addEventListener("click", this._showPhotos.bind(this));
@@ -199,9 +272,24 @@ export class PersonalPhotos {
     this._updateRestoreButton(false);
   }
 
+  private _resizeLayout() {
+    // change layout grid size based on window size
+    if (window.innerWidth < 576) {
+      this._layout.changeLayoutGrid(7, 2);
+    } else if (window.innerWidth < 800) {
+      this._layout.changeLayoutGrid(5, 3);
+    } else {
+      this._layout.changeLayoutGrid(3, 5);
+    }
+
+    // apply layout to elements
+    const top = document.getElementById("personal__photos")?.offsetTop!;
+
+    this._photos.forEach((p, i) => p.applyLayout(this._layout.get(i), top));
+  }
+
   private _createPhotos() {
     const top = document.getElementById("personal__photos")?.offsetTop!;
-    const layout = PhotoLayoutGenerator.generateLayout(this._nrPhotos, 3, 5);
     const photosOrder = Array.from({ length: this._nrPhotos }, (_, i) => i);
 
     // create photos in random order according to layout
@@ -214,7 +302,7 @@ export class PersonalPhotos {
         new PersonalPhoto(
           id + 1,
           top,
-          layout[i],
+          this._layout.get(i),
           this._onHidePhoto.bind(this, i)
         )
       );

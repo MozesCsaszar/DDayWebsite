@@ -36,7 +36,9 @@ body {
   background-color: var(--background-color);
   color: var(--very-light-brown);
   scroll-behavior: smooth;
+  /* hide scroll bar */
   overflow-x: hidden;
+  scrollbar-width: none;
 }
 
 img {
