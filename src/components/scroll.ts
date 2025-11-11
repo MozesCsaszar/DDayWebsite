@@ -34,6 +34,14 @@ export class Scroll {
     ).observe(document.querySelector("#personal__photos")!);
 
     window.addEventListener("scroll", (e) => {
+      // make the top navbar opaque if scrolled
+      if (window.scrollY > 32) {
+        this._topNav.setOpaque(true);
+      } else {
+        this._topNav.setOpaque(false);
+      }
+
+      // don't let the user escape the photos from below
       const top = getElementTop(document.querySelector("#personal__photos")!);
       if (window.scrollY > top) {
         window.scrollTo({ top, left: 0, behavior: "auto" });

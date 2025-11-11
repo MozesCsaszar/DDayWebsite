@@ -3,6 +3,7 @@
 :root {
   /* Background */
   --dark-color: #3b4141;
+  --dark-color-sep: 59, 65, 65;
   --background-dark: #464e4e;
   --background-light: #5a6666;
 
@@ -37,9 +38,12 @@ body {
   background-color: var(--background-dark);
   color: var(--text-1);
   scroll-behavior: smooth;
+}
+
+body {
   /* hide scroll bar */
-  overflow-x: hidden;
   scrollbar-width: none;
+  overflow-x: hidden;
 }
 
 img {
@@ -54,6 +58,11 @@ ol {
 a {
   text-decoration: none;
   cursor: pointer;
+  color: var(--text-1);
+
+  &:hover {
+    color: var(--accent-2);
+  }
 }
 
 .title {
@@ -105,6 +114,7 @@ a {
   border-radius: 1rem;
 }
 
+/* Grid cards */
 .grid-cards-container {
   display: grid;
   gap: 1rem;
@@ -132,6 +142,7 @@ a {
   }
 }
 
+/* Expanding Label */
 .expanding-label-container {
   display: flex;
   flex-direction: row;
@@ -201,6 +212,7 @@ a {
     }
   }
 }
+
 /* Rotating Card */
 .rotating-card {
   .rotating-card__inner {
@@ -307,6 +319,38 @@ a {
   }
 }
 
+/* Header navigation */
+header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  .head-nav {
+    background-color: var(--dark-color);
+
+    &.opaque {
+      background-color: rgba(var(--dark-color-sep), 0.8);
+    }
+
+    ul {
+      display: flex;
+      justify-content: right;
+      gap: 2rem;
+      padding: 0.5rem 2rem;
+
+      li {
+        padding: 0.5rem 1rem;
+        font-size: 1.25rem;
+
+        &:hover {
+        }
+      }
+    }
+  }
+}
+
+/* Media Queries */
 @media (width <= 1000px) {
   .grid-cards-container {
     grid-template-columns: repeat(2, 1fr);

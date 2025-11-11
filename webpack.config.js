@@ -67,6 +67,7 @@ module.exports = (env, argv) => {
         template: "src/index.html",
         filename: "index.html",
         inject: "body",
+        chunks: ["index"],
         minify: isProd
           ? { collapseWhitespace: true, removeComments: true }
           : false,
@@ -75,6 +76,7 @@ module.exports = (env, argv) => {
         template: "src/contact.html",
         filename: "contact.html",
         inject: "body",
+        chunks: ["contact"],
         minify: isProd
           ? { collapseWhitespace: true, removeComments: true }
           : false,

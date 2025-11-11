@@ -13,9 +13,55 @@
     <title>D-Day | Contact Us</title>
   </head>
   <body>
-    <header>
-      <nav></nav>
-    </header>
-    <main></main>
+    <header></header>
+    <main>
+      <section id="feedback">
+        <div class="container">
+          <div class="text-content">
+            <h2 class="title">Send Us Your Thoughts!</h2>
+            <div class="underline"></div>
+            <p class="content">
+              Send us your thoughts about our website (or not) and receive your
+              selection of resources for future perusal! Select Images, Letters
+              or Statistics (or all of them) to receive the relevant resources
+              about D-Day.
+            </p>
+          </div>
+          <form id="form">
+            <input
+              type="email"
+              name="email"
+              id="email"
+              placeholder="example@domain.com"
+              required
+            />
+
+            <textarea
+              name="message"
+              placeholder="Your message here..."
+            ></textarea>
+
+            <div class="checkboxes">
+              <div class="checkbox-group">
+                <label for="images">Images</label>
+                <input type="checkbox" name="images" id="images" />
+              </div>
+
+              <div class="checkbox-group">
+                <label for="letters">Letters</label>
+                <input type="checkbox" name="letters" id="letters" />
+              </div>
+
+              <div class="checkbox-group">
+                <label for="statistics">Statistics</label>
+                <input type="checkbox" name="statistics" id="statistics" />
+              </div>
+            </div>
+
+            <input type="submit" value="Send" />
+          </form>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

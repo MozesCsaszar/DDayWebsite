@@ -1,6 +1,6 @@
 import { TopNav } from "./components/topnav";
 import "./styles/common.css";
-import "./styles/home.css";
+import "./styles/contact.css";
 
 class App {
   constructor() {

@@ -9,12 +9,29 @@ export class TopNav {
     this._createElements();
   }
 
-  _createElements() {
-    this._element = document.createElement("nav");
-    document.querySelector("header")!.appendChild(this._element);
+  setOpaque(opaque: boolean) {
+    if (opaque) {
+      this._element.classList.add("opaque");
+    } else {
+      this._element.classList.remove("opaque");
+    }
+  }
 
+  show() {
+    this._element.style.display = "block";
+  }
+  hide() {
+    this._element.style.display = "none";
+  }
+
+  private _createElements() {
+    this._element = document.createElement("nav");
     this._list = document.createElement("ul");
+
+    this._element.classList.add("head-nav");
+
     this._element.appendChild(this._list);
+    document.querySelector("header")!.appendChild(this._element);
 
     // create elements
     TopNav._pages.forEach((p) => {
@@ -31,7 +48,4 @@ export class TopNav {
       this._list.appendChild(li);
     });
   }
-
-  show() {}
-  hide() {}
 }
