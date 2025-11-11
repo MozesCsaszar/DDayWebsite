@@ -23,14 +23,17 @@ export class SideNav {
     this._updateSectionHeights();
   }
 
+  show() {
+    this._sideNav.style.display = "block";
+  }
+
+  hide() {
+    this._sideNav.style.display = "none";
+  }
+
   _setUpEventListeners() {
     // Show side navigation after scrolling down 4/5 of the viewport height
     window.addEventListener("scroll", () => {
-      if (window.scrollY >= (window.innerHeight * 4) / 5) {
-        this._sideNav.style.display = "block";
-      } else {
-        this._sideNav.style.display = "none";
-      }
       this._updateActiveLink();
     });
 

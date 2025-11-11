@@ -47,7 +47,7 @@
       cursor: pointer;
 
       .rotating-card__face--front {
-        background-color: var(--dark-sea-gray);
+        background-color: var(--background-light);
         position: absolute;
         backface-visibility: hidden;
 
@@ -127,9 +127,11 @@
 
   .personal__text-content {
     padding-left: 4rem;
+
     .personal__instructions {
       max-width: 700px;
       margin: 0 auto;
+      margin-top: 2rem;
 
       h4 {
         font-size: 1.2rem;
@@ -187,20 +189,3 @@
     }
   }
 }
-
-/*
-@media (max-width: 768px) {
-  #stages-intro {
-    .stages-cards {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-}
-
-@media (max-width: 576px) {
-  #stages-intro {
-    .stages-cards {
-      grid-template-columns: 1fr;
-    }
-  }
-} */

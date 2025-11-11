@@ -6,7 +6,10 @@ module.exports = (env, argv) => {
   const isProd = argv.mode === "production";
 
   return {
-    entry: "./src/index.ts",
+    entry: {
+      index: "./src/index.ts",
+      contact: "./src/contact.ts",
+    },
     output: {
       path: path.resolve(__dirname, "dist"),
       filename: isProd
@@ -62,6 +65,15 @@ module.exports = (env, argv) => {
     plugins: [
       new HtmlWebpackPlugin({
         template: "src/index.html",
+        filename: "index.html",
+        inject: "body",
+        minify: isProd
+          ? { collapseWhitespace: true, removeComments: true }
+          : false,
+      }),
+      new HtmlWebpackPlugin({
+        template: "src/contact.html",
+        filename: "contact.html",
         inject: "body",
         minify: isProd
           ? { collapseWhitespace: true, removeComments: true }

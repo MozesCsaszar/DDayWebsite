@@ -284,7 +284,6 @@ export class PersonalPhotos {
 
     // apply layout to elements
     const top = document.getElementById("personal__photos")?.offsetTop!;
-
     this._photos.forEach((p, i) => p.applyLayout(this._layout.get(i), top));
   }
 
@@ -307,5 +306,8 @@ export class PersonalPhotos {
         )
       );
     }
+
+    // resize the layout for the first time
+    this._resizeLayout();
   }
 }

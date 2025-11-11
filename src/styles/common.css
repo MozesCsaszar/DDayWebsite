@@ -3,22 +3,23 @@
 :root {
   /* Background */
   --dark-color: #3b4141;
-  --extra-dark-sea-gray: #464e4e;
-  --dark-sea-gray: #5a6666;
+  --background-dark: #464e4e;
+  --background-light: #5a6666;
 
   /* Accents */
-  --dark-brown: #5b594a;
-  --golden-brown: #958b60;
-  --foliage-green: #6b665a;
+  --accent-1: #776742;
+  --accent-2: #c59525;
 
   /* Text */
-  --light-sea-gray: #7f8c8c;
-  --light-brown: #9d9b80;
-  --very-light-brown: #afae99;
-  --drab-olive-green: #557734;
+  /* primary text color */
+  --text-1: #d1d0b7;
 
-  --background-color: var(--extra-dark-sea-gray);
-  --primary-color: var(--foliage-green);
+  /* Miscallenious colors */
+  /* --very-light-brown: #afae99; */
+  --drab-olive-green: #669736;
+  /* --drab-olive-green: #557734; */
+
+  --primary-color: var(--accent-1);
 }
 
 /* Defaults */
@@ -33,8 +34,8 @@
 html,
 body {
   font-family: Arial, sans-serif;
-  background-color: var(--background-color);
-  color: var(--very-light-brown);
+  background-color: var(--background-dark);
+  color: var(--text-1);
   scroll-behavior: smooth;
   /* hide scroll bar */
   overflow-x: hidden;
@@ -108,6 +109,7 @@ a {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(3, 1fr);
+  justify-content: center;
 
   .grid-card {
     max-width: 450px;
@@ -221,8 +223,6 @@ a {
   }
 }
 
-/*  */
-
 /* Side navigation */
 .side-nav {
   /* start hidden */
@@ -270,7 +270,7 @@ a {
 
       .link {
         --border-color: var(--drab-olive-green);
-        --active-color: var(--foliage-green);
+        --active-color: var(--accent-2);
 
         position: relative;
         display: flex;
