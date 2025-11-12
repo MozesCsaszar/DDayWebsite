@@ -1,0 +1,28 @@
+intro-background.jpg: https://theddaystory.com/wp-content/uploads/2017/12/PhoNor-USNA-p012623-Omaha-9-10-Jun-unloading.jpg
+allies-flag.svg: https://en.wikipedia.org/wiki/United_Nations_Honour_Flag#/media/File:Four_Freedoms_Flag_or_United_Nations_Honour_Flag_ca_1943-1948.svg
+operation-stages-backs: https://eu.usatoday.com/picture-gallery/news/world/2019/06/05/most-memorable-images-d-day/1357685001/
+    1: https://edition.cnn.com/2024/06/05/europe/gallery/d-day-normandy-invasion
+    2: https://edition.cnn.com/2024/06/05/europe/gallery/d-day-normandy-invasion
+    3: https://www.dday.center/wp-content/uploads/2025/04/0430-forces-attack-saint-marcouf-island.jpg
+    4: https://en.wikipedia.org/wiki/Normandy_landings#/media/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg
+    5: https://www.gannett-cdn.com/presto/2019/06/05/USAT/a91cb1fd-44e5-43dc-a727-9a6aa9974d7b-18844.jpg
+    6: https://www.gannett-cdn.com/presto/2019/06/05/USAT/e69fa393-a7f3-423a-a606-471f32e32afd-18850.jpg
+personal:
+    1: https://en.wikipedia.org/wiki/Normandy_landings#/media/File:FTP-p012904.jpg
+    2: https://www.dday.center/wp-content/uploads/2025/04/0652-admiral-ramsay-receives-reports-from-ashore.jpg
+    3: https://www.gannett-cdn.com/presto/2019/06/05/USAT/87cc1b4e-cbf3-45b6-8059-35241561098e-18842.jpg
+    4: https://www.gannett-cdn.com/presto/2019/06/05/USAT/0ac1faed-35e3-4caf-bbfb-1ba43ea14830-18841.jpg
+    5: https://www.gannett-cdn.com/authoring/authoring-images/2025/06/03/USAT/84014174007-getty-images-1536136982.jpg
+    6: https://www.gannett-cdn.com/authoring/authoring-images/2025/06/03/USAT/84014173007-getty-images-931275156.jpg
+    7: https://www.gannett-cdn.com/authoring/authoring-images/2025/06/03/USAT/84014172007-getty-images-3093525.jpg
+    8: https://www.gannett-cdn.com/presto/2019/06/05/USAT/04ce4444-6eda-4d17-9003-713c9ffe4ee4-18836.jpg
+    9: https://www.gannett-cdn.com/authoring/authoring-images/2024/05/28/USAT/73884330007-getty-images-875643776.jpg
+    10: https://media.cnn.com/api/v1/images/stellar/prod/240605144144-27-d-day-gallery.jpg?c=original
+    11: https://media.cnn.com/api/v1/images/stellar/prod/240605144141-25-d-day-gallery-restricted.jpg?c=original
+    12: https://media.cnn.com/api/v1/images/stellar/prod/240605142831-14-d-day-gallery-restricted.jpg?c=original
+    13: https://media.cnn.com/api/v1/images/stellar/prod/190517183906-05-d-day.jpg?q=w_3000,h_2249,x_0,y_0,c_fill
+    14: https://media.cnn.com/api/v1/images/stellar/prod/240605142826-06-d-day-gallery-restricted.jpg?c=original
+letter:
+    1: David to Wife: https://digitalcommons.chapman.edu/d-day_correspondence/1/
+    2: Allen to Wife: https://digitalcommons.chapman.edu/d-day_correspondence/2/
+    3: Ralph to Parents: https://digitalcommons.chapman.edu/d-day_correspondence/3/
