@@ -19,6 +19,23 @@ class PersonalPhoto {
     this._setUpEventListeners();
   }
 
+  applyLayout(layout: LayoutStats, top: number) {
+    // set new layout
+    this._layout = layout;
+    this._top = top;
+    // resize image
+    this._resize();
+    // lay the images out along a grid
+    this._imgElement.style.top = `${this._layout.top + this._top}px`;
+    this._imgElement.style.left = `${this._layout.left}px`;
+    this._triggerElement.style.top = `${this._layout.top + this._top}px`;
+    this._triggerElement.style.left = `${this._layout.left}px`;
+  }
+
+  show() {
+    this._outerElement.hidden = false;
+  }
+
   private _createElements() {
     // create elements
     this._outerElement = document.createElement("div");
@@ -77,7 +94,10 @@ class PersonalPhoto {
 
     this._mouseenterAnimations.splice(0, this._mouseenterAnimations.length);
 
+    this._triggerElement.style.zIndex = "0";
+
     this._imgElement.style.zIndex = "0";
+    this._imgElement.style.boxShadow = "0 0 3px rgba(0, 0, 0, 1)";
 
     this._triggerElement.style.cursor = "pointer";
   }
@@ -97,23 +117,6 @@ class PersonalPhoto {
     this._imgElement.style.height = heightPx;
   }
 
-  applyLayout(layout: LayoutStats, top: number) {
-    // set new layout
-    this._layout = layout;
-    this._top = top;
-    // resize image
-    this._resize();
-    // lay the images out along a grid
-    this._imgElement.style.top = `${this._layout.top + this._top}px`;
-    this._imgElement.style.left = `${this._layout.left}px`;
-    this._triggerElement.style.top = `${this._layout.top + this._top}px`;
-    this._triggerElement.style.left = `${this._layout.left}px`;
-  }
-
-  show() {
-    this._outerElement.hidden = false;
-  }
-
   private _hide() {
     this._onHideElement(this._id);
     this._outerElement.hidden = true;
@@ -121,7 +124,11 @@ class PersonalPhoto {
 
   private _setUpEventListeners() {
     this._triggerElement.addEventListener("mouseenter", () => {
+      this._triggerElement.style.zIndex = "1100";
+
       this._imgElement.style.zIndex = "1100";
+      this._imgElement.style.boxShadow =
+        "0 2px 7px 2px rgba(var(--accent-1-sep), 1)";
     });
     // on click, rotate image to face upright and center it
     this._triggerElement.addEventListener("click", () => {

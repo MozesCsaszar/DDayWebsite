@@ -9,6 +9,22 @@ export class Scroll {
     this._setUpEventListeners();
   }
 
+  show(showBy: "hero" | "personal") {
+    if (showBy === this._hiddenBy || !this._hiddenBy) {
+      this._hiddenBy = null;
+      this._sideNav.show();
+      this._topNav.show();
+    }
+  }
+
+  hide(hideBy: "hero" | "personal") {
+    if (hideBy === this._hiddenBy || !this._hiddenBy) {
+      this._hiddenBy = hideBy;
+      this._sideNav.hide();
+      this._topNav.hide();
+    }
+  }
+
   private _setUpEventListeners() {
     // when hero is sufficiently in view, hide navigation
     // otherwise, show it
@@ -33,35 +49,23 @@ export class Scroll {
       }
     ).observe(document.querySelector("#personal__photos")!);
 
-    window.addEventListener("scroll", (e) => {
-      // make the top navbar opaque if scrolled
-      if (window.scrollY > 32) {
-        this._topNav.setOpaque(true);
-      } else {
-        this._topNav.setOpaque(false);
-      }
-
-      // don't let the user escape the photos from below
-      const top = getElementTop(document.querySelector("#personal__photos")!);
-      if (window.scrollY > top) {
-        window.scrollTo({ top, left: 0, behavior: "auto" });
-      }
-    });
+    // scroll effects
+    window.addEventListener("scroll", this._handleScroll.bind(this));
+    this._handleScroll();
   }
 
-  show(showBy: "hero" | "personal") {
-    if (showBy === this._hiddenBy || !this._hiddenBy) {
-      this._hiddenBy = null;
-      this._sideNav.show();
-      this._topNav.show();
+  private _handleScroll() {
+    // make the top navbar opaque if scrolled
+    if (window.scrollY > 32) {
+      this._topNav.setOpaque(true);
+    } else {
+      this._topNav.setOpaque(false);
     }
-  }
 
-  hide(hideBy: "hero" | "personal") {
-    if (hideBy === this._hiddenBy || !this._hiddenBy) {
-      this._hiddenBy = hideBy;
-      this._sideNav.hide();
-      this._topNav.hide();
+    // don't let the user escape the photos from below
+    const top = getElementTop(document.querySelector("#personal__photos")!);
+    if (window.scrollY > top) {
+      window.scrollTo({ top, left: 0, behavior: "auto" });
     }
   }
 }

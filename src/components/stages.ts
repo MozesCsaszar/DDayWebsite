@@ -21,8 +21,9 @@ export class Stages {
 
     rotateAnim.onfinish = () => {
       const centerAnim = animateToCenter(
-        element.querySelector(".rotating-card__inner")!,
-        600
+        element.querySelector("img")!,
+        600,
+        element.querySelector(".rotating-card__inner") as HTMLElement
       );
 
       this._animations[index]![1] = centerAnim;

@@ -8,8 +8,10 @@
   --background-light: #5a6666;
 
   /* Accents */
-  --accent-1: #776742;
+  --accent-1: #8b7c59;
+  --accent-1-sep: 119, 103, 66;
   --accent-2: #c59525;
+  --accent-2-sep: 197, 149, 37;
 
   /* Text */
   /* primary text color */
@@ -112,6 +114,10 @@ a {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
   padding: 1.5rem 1rem;
   border-radius: 1rem;
+
+  &:hover {
+    box-shadow: 0 2px 7px 2px rgba(var(--accent-1-sep), 0.7);
+  }
 }
 
 /* Grid cards */
@@ -123,12 +129,20 @@ a {
 
   .grid-card {
     max-width: 450px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
+
+    &:hover {
+      h3,
+      h4 {
+        color: var(--accent-1);
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+      }
+    }
 
     h3,
     h4 {
@@ -325,12 +339,14 @@ header {
   top: 0;
   left: 0;
   right: 0;
+  z-index: 1000;
 
   .head-nav {
     background-color: var(--dark-color);
+    backdrop-filter: blur(5px);
 
     &.opaque {
-      background-color: rgba(var(--dark-color-sep), 0.8);
+      background-color: rgba(var(--dark-color-sep), 0.7);
     }
 
     ul {
@@ -360,7 +376,7 @@ header {
   }
 }
 
-@media (width <= 600px) {
+@media (width <= 632px) {
   .grid-cards-container {
     grid-template-columns: 1fr;
     .grid-card:nth-of-type(odd):last-child {
