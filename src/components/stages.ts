@@ -10,21 +10,19 @@ export class Stages {
   }
 
   private _showStageImage(element: HTMLElement, index: number) {
+    const imgEl = element.querySelector("img") as HTMLImageElement;
+    const innerEl = element.querySelector(
+      ".rotating-card__inner"
+    ) as HTMLElement;
     element.style.cursor = "none";
+    imgEl.style.borderRadius = "0";
 
-    const rotateAnim = rotate(
-      element.querySelector(".rotating-card__inner")!,
-      600
-    );
+    const rotateAnim = rotate(innerEl, 600);
 
     this._animations[index] = [rotateAnim, null];
 
     rotateAnim.onfinish = () => {
-      const centerAnim = animateToCenter(
-        element.querySelector("img")!,
-        600,
-        element.querySelector(".rotating-card__inner") as HTMLElement
-      );
+      const centerAnim = animateToCenter(imgEl, 600, innerEl);
 
       this._animations[index]![1] = centerAnim;
     };

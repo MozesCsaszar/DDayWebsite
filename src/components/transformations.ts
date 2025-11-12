@@ -44,6 +44,7 @@ export function animateToCenter(
   const boxShadowSize =
     2 * (windowWidth > windowHeight ? windowWidth : windowHeight);
 
+  console.log(scrollX, windowX, windowY, scrollY);
   return animatedElement.animate(
     [
       // center
@@ -59,8 +60,8 @@ export function animateToCenter(
       {
         width: `${width}px`,
         height: `${height}px`,
-        top: `${windowY + scrollY + windowHeight / 2 - height / 2}px`,
-        left: `${windowX + scrollX + windowWidth / 2 - width / 2}px`,
+        top: `${scrollY + windowHeight / 2 - height / 2}px`,
+        left: `${scrollX + windowWidth / 2 - width / 2}px`,
         boxShadow: `0 0 ${boxShadowSize}px ${boxShadowSize}px var(--dark-color)`,
       },
       //   enlarge
@@ -68,12 +69,8 @@ export function animateToCenter(
         position: "absolute",
         width: `${expandedWidth}px`,
         height: `${expandedHeight}px`,
-        top: `${
-          windowY + scrollY + windowHeight / 2 - windowY - expandedHeight / 2
-        }px`,
-        left: `${
-          windowX + scrollX + windowWidth / 2 - windowY - expandedWidth / 2
-        }px`,
+        top: `${scrollY + windowHeight / 2 - expandedHeight / 2}px`,
+        left: `${scrollX + windowWidth / 2 - expandedWidth / 2}px`,
         zIndex: "1100",
         boxShadow: `0 0 ${boxShadowSize}px ${boxShadowSize}px var(--dark-color)`,
       },
