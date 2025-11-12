@@ -126,6 +126,8 @@ a {
   gap: 1rem;
   grid-template-columns: repeat(3, 1fr);
   justify-content: center;
+  margin-left: max(calc(calc(100vw - 1500px) / 2), 0px);
+  margin-right: max(calc(calc(100vw - 1500px) / 2), 0px);
 
   .grid-card {
     max-width: 450px;
@@ -138,9 +140,11 @@ a {
     &:hover {
       h3,
       h4 {
+        position: relative;
         color: var(--accent-1);
         font-size: 2rem;
-        margin-bottom: 0.75rem;
+        margin-bottom: 0.5rem;
+        top: -0.25rem;
       }
     }
 
@@ -295,7 +299,7 @@ a {
       height: 100%;
 
       .link {
-        --border-color: var(--drab-olive-green);
+        --border-color: var(--accent-1);
         --active-color: var(--accent-2);
 
         position: relative;
@@ -314,6 +318,7 @@ a {
           height: calc(150px);
           transform: translate(-50%, -50%);
           border: 1px solid var(--border-color);
+          box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
         }
 
         /* Link */
@@ -327,6 +332,7 @@ a {
           border: 0.5rem solid var(--border-color);
           border-radius: 50%;
           cursor: pointer;
+          box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
         }
       }
     }
@@ -335,7 +341,7 @@ a {
 
 /* Header navigation */
 header {
-  position: sticky;
+  position: fixed;
   top: 0;
   left: 0;
   right: 0;
@@ -383,6 +389,13 @@ header {
       grid-column: span 1;
       min-width: 0;
       margin: 0;
+    }
+
+    .grid-card:hover {
+      h3,
+      h4 {
+        margin-bottom: 0.625rem;
+      }
     }
   }
 }
