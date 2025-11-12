@@ -41,6 +41,7 @@
         max-width: 9rem;
         width: 100%;
         min-width: 5.5rem;
+        user-select: none;
       }
     }
 
@@ -54,6 +55,10 @@
       padding-right: 1rem;
       font: inherit;
       font-size: inherit;
+
+      &:focus {
+        outline: none;
+      }
     }
 
     input::placeholder {
